@@ -1,0 +1,42 @@
+# `mise plugins uninstall`
+
+- **Usage:** `mise plugins uninstall [-a --all] [-p --purge] [PLUGIN]…`
+- **Aliases:** `remove`, `rm`
+- **Effect:** destructive — may delete or irreversibly overwrite
+- **Source code:** [`src/cli/plugins/uninstall.rs`](https://github.com/jdx/mise/blob/main/src/cli/plugins/uninstall.rs)
+
+Remove an installed plugin
+
+Installed tool versions are kept unless you pass `--purge`, which also
+removes the plugin's installs, downloads, and cache. For a backend plugin,
+`--purge` removes those of every `<plugin>:<tool>` tool that is installed or
+configured. It skips a tool whose directory another tool also uses, with a
+warning.
+
+## Arguments
+- **`[PLUGIN]…`** — Plugins to remove
+
+## Flags
+- **`-a --all`** — Remove all plugins
+- **`-p --purge`** — Also remove a tool plugin's installs, downloads, and cache
+- **`-h --help`** — Print help
+
+## Examples
+
+Remove the plugin and keep the versions it installed
+
+```
+mise plugins uninstall my-tool
+```
+
+Also delete the versions it installed
+
+```
+mise plugins uninstall --purge my-tool
+```
+
+## Related documentation
+
+- [Removing plugins](../../plugins.md#remove-plugins).
+- [`mise plugins [FLAGS] [SUBCOMMAND]`](../plugins.md).
+- [Global flags and argument syntax](../index.md#global-flags).

@@ -60,6 +60,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Build and publish image
+        id: image
         uses: docker/build-push-action@v7
         with:
           context: ./${{ matrix.name }}
@@ -72,3 +73,10 @@ jobs:
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
             org.opencontainers.image.revision=${{ github.sha }}
             org.opencontainers.image.version=${{ matrix.version }}
+      - name: Record published image
+        env:
+          IMAGE: ghcr.io/${{ github.repository_owner }}/midnight-runner-${{ matrix.name }}
+          VERSION: ${{ matrix.version }}
+          DIGEST: ${{ steps.image.outputs.digest }}
+        run: |
+          printf 'Version %s\n\n%s@%s\n' "$VERSION" "$IMAGE" "$DIGEST" >> "$GITHUB_STEP_SUMMARY"

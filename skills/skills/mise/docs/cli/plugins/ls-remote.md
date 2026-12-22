@@ -1,0 +1,32 @@
+# `mise plugins ls-remote`
+
+- **Usage:** `mise plugins ls-remote [-u --urls] [--only-names]`
+- **Aliases:** `list-remote`, `list-all`
+- **Effect:** read-only
+- **Source code:** [`src/cli/plugins/ls_remote.rs`](https://github.com/jdx/mise/blob/main/src/cli/plugins/ls_remote.rs)
+
+List registry tools that have an asdf or vfox plugin backend
+
+Each line is a registry shorthand that lists an asdf or vfox plugin among its
+backends; mise may still install the tool through another backend first. `*`
+marks plugins you have installed. Use `mise registry` to list every registry
+tool and its backends in order.
+
+## Flags
+- **`-u --urls`** — Show the plugin source for each shorthand, e.g. vfox:jdx/vfox-poetry
+- **`--only-names`** — Only show the name of each plugin, without the `*` marking installed plugins
+- **`-h --help`** — Print help
+
+## Examples
+
+List registry tools with a plugin backend
+
+```
+mise plugins ls-remote
+```
+
+## Related documentation
+
+- [Plugins](../../plugins.md).
+- [`mise plugins [FLAGS] [SUBCOMMAND]`](../plugins.md).
+- [Global flags and argument syntax](../index.md#global-flags).

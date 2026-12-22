@@ -1,0 +1,48 @@
+# `mise token forgejo`
+
+- **Usage:** `mise token forgejo [--unmask] [HOST]`
+- **Effect:** read-only
+- **Source code:** [`src/cli/token/forgejo.rs`](https://github.com/jdx/mise/blob/main/src/cli/token/forgejo.rs)
+
+Show the Forgejo token mise uses for a host
+
+Shows the token and where it came from, to debug authentication. The token
+is masked unless you pass --unmask.
+
+## Arguments
+- **`[HOST]`** — Forgejo hostname
+
+  **Default:** `codeberg.org`
+
+## Flags
+- **`--unmask`** — Show the full unmasked token
+- **`-h --help`** — Print help
+
+## Examples
+
+Show the token for codeberg.org
+
+```
+mise token forgejo
+codeberg.org: xxxx…xxxx (source: FORGEJO_TOKEN)
+```
+
+Show the whole token
+
+```
+mise token forgejo --unmask
+codeberg.org: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (source: FORGEJO_TOKEN)
+```
+
+Check a self-hosted Forgejo instance
+
+```
+mise token forgejo forgejo.mycompany.com
+forgejo.mycompany.com: (none)
+```
+
+## Related documentation
+
+- [Git provider authentication](../../dev-tools/github-tokens.md).
+- [`mise token <SUBCOMMAND>`](../token.md).
+- [Global flags and argument syntax](../index.md#global-flags).

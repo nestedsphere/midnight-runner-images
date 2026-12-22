@@ -7,6 +7,7 @@ This repository contains the container images for Midnight Runner.
 | Directory | Image | Contents |
 | --- | --- | --- |
 | `sandbox/` | `ghcr.io/nestedsphere/midnight-runner-sandbox` | mise and Chromium |
+| [skills/](skills/README.md) | `ghcr.io/nestedsphere/midnight-runner-skills` | Agent skills, references and licenses |
 
 The sandbox image contains the latest Chromium package available from Debian at build time.
 Use `/usr/bin/chromium` to start Chromium.

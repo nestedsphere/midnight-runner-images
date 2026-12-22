@@ -1,0 +1,65 @@
+# `mise deps upgrade`
+
+- **Usage:** `mise deps upgrade [FLAGS] [PROVIDER]`
+- **Effect:** modifies state
+- **Source code:** [`src/cli/deps/upgrade.rs`](https://github.com/jdx/mise/blob/main/src/cli/deps/upgrade.rs)
+
+Refresh project dependencies using built-in or configured upgrade providers
+
+Select docker explicitly to pin Docker Hub and GHCR images in
+Dockerfiles and GitHub workflows. Add --bump for numeric Hub tags.
+Select github-actions explicitly to update workflow references with
+arbitre. Existing actions.lock files also require gh-actions-lock.
+Configure additional providers with [deps.&lt;name>.upgrade] in mise.toml.
+Looks for each manifest and lockfile together in the current directory.
+Go updates go.mod and go.sum together, with workspace mode disabled.
+Bundler, Cargo, Go and uv run in the mise environment. The npm provider uses embedded
+aube for npm, pnpm, Bun, Yarn and aube lockfiles. No external JavaScript
+package manager is required. This does not install packages or upgrade tools.
+
+Aube writes npm v3 and pnpm v9 lockfiles. Updating an older lockfile can
+make it unreadable by older clients such as npm 6.
+
+## Arguments
+- **`[PROVIDER]`** — Update only this provider
+
+## Flags
+- **`--minimum-release-age <MINIMUM_RELEASE_AGE>`** — Limit updates to releases older than a duration (7d) or published by a date (2026-01-01)
+
+  Uses uv and embedded aube's age policies. Checks new Cargo.lock entries against crates.io and retries young releases with cargo update --precise.
+- **`--bump`** — Raise requirements, advance Docker tags or allow major GitHub Actions updates
+
+  Requires an explicit provider. Keeps bare Cargo requirements that already accept the new release. Skips path, git and complex ranges.
+- **`--package <NAME>`** — Select packages for Bundler, Cargo, Go, planners or --bump (repeatable)
+- **`--exclude-path <PATH>`** — Skip this project-relative file or directory with docker (repeatable)
+- **`--exclude-package <NAME>`** — Skip a named GitHub Action or Docker image (repeatable)
+- **`--age-exclude <NAME>`** — Exempt a crate, GitHub Actions repository or Docker image from --minimum-release-age (repeatable)
+- **`--json`** — Print proposed changes with --dry-run for a planner or --bump
+- **`-n --dry-run`** — Preview changes from planners and print other commands without running them
+- **`-h --help`** — Print help
+
+## Examples
+
+Update all supported lockfiles here
+
+```
+mise deps upgrade
+```
+
+Update the JavaScript lockfile with embedded aube
+
+```
+mise deps upgrade npm
+```
+
+Update only uv.lock
+
+```
+mise deps upgrade uv
+```
+
+## Related documentation
+
+- [Project dependencies](../../dev-tools/deps.md).
+- [`mise deps [FLAGS] [PROVIDER] [SUBCOMMAND]`](../deps.md).
+- [Global flags and argument syntax](../index.md#global-flags).
