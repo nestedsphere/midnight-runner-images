@@ -1,0 +1,28 @@
+# `mise bootstrap macos launchd-agents`
+
+- **Usage:** `mise bootstrap macos launchd-agents <SUBCOMMAND>`
+- **Aliases:** `launchd`
+- **Effect:** read-only
+- **Source code:** [`src/cli/bootstrap.rs`](https://github.com/jdx/mise/blob/main/src/cli/bootstrap.rs)
+
+Manage macOS LaunchAgents from `[bootstrap.macos.launchd.agents]`
+
+Writes each agent to ~/Library/LaunchAgents/dev.mise.&lt;name>.plist and loads
+it into your GUI login session. Run it as the user who owns the agents; an
+SSH session without a GUI login may not be able to load them. For a user
+service that also works on Linux and Windows, use `[bootstrap.services]`
+with `scope = "user"`.
+
+## Flags
+- **`-h --help`** — Print help
+
+## Subcommands
+
+- [`mise bootstrap macos launchd-agents apply [FLAGS]`](launchd-agents/apply.md)
+- [`mise bootstrap macos launchd-agents status [-J --json] [--missing]`](launchd-agents/status.md)
+
+## Related documentation
+
+- [LaunchAgents](../../../bootstrap/launchd.md).
+- [`mise bootstrap macos <SUBCOMMAND>`](../macos.md).
+- [Global flags and argument syntax](../../index.md#global-flags).

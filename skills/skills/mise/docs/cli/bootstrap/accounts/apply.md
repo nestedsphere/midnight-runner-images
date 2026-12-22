@@ -1,0 +1,18 @@
+# `mise bootstrap accounts apply`
+
+- **Usage:** `mise bootstrap accounts apply [-n --dry-run] [-y --yes]`
+- **Effect:** destructive — may delete or irreversibly overwrite
+- **Source code:** [`src/cli/bootstrap.rs`](https://github.com/jdx/mise/blob/main/src/cli/bootstrap.rs)
+
+Create, update, or remove the configured Linux and macOS users and groups
+
+## Flags
+- **`-n --dry-run`** — Show what would change without changing anything
+- **`-y --yes`** — Skip the confirmation prompt
+- **`-h --help`** — Print help
+
+## Related documentation
+
+- [Linux users and groups](../../../bootstrap/accounts.md).
+- [`mise bootstrap accounts <SUBCOMMAND>`](../accounts.md).
+- [Global flags and argument syntax](../../index.md#global-flags).

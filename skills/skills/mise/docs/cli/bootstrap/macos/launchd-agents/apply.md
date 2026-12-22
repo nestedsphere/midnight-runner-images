@@ -1,0 +1,19 @@
+# `mise bootstrap macos launchd-agents apply`
+
+- **Usage:** `mise bootstrap macos launchd-agents apply [FLAGS]`
+- **Effect:** modifies state
+- **Source code:** [`src/cli/bootstrap.rs`](https://github.com/jdx/mise/blob/main/src/cli/bootstrap.rs)
+
+Install and load LaunchAgents from `[bootstrap.macos.launchd.agents]`
+
+## Flags
+- **`-n --dry-run`** — Show what would change without changing anything
+- **`-y --yes`** — Skip the confirmation prompt
+- **`--force-restart`** — Skip `restart_when` checks: restart services that need it without waiting
+- **`-h --help`** — Print help
+
+## Related documentation
+
+- [LaunchAgents](../../../../bootstrap/launchd.md).
+- [`mise bootstrap macos launchd-agents <SUBCOMMAND>`](../launchd-agents.md).
+- [Global flags and argument syntax](../../../index.md#global-flags).

@@ -1,0 +1,28 @@
+# `mise daemons restart`
+
+- **Usage:** `mise daemons restart [ARGS]…`
+- **Source code:** [`src/cli/daemons.rs`](https://github.com/jdx/mise/blob/main/src/cli/daemons.rs)
+
+[experimental] Restart project daemons
+
+Installs missing tools first and selects daemons as `mise daemons start` does: with no names, the `default` group when the project declares one, otherwise every project daemon. A changed daemon declaration takes effect on restart. Other flags pass through to `pitchfork restart`.
+
+## Arguments
+- **`[ARGS]…`** — Daemon names (short, such as `api`, or qualified, such as `shop/api`), `--group NAME`, and flags passed to pitchfork
+
+## Flags
+- **`-h --help`** — Print help
+
+## Examples
+
+Restart api with its current declaration
+
+```
+mise daemons restart api
+```
+
+## Related documentation
+
+- [Daemons](../../daemons.md).
+- [`mise daemons [--json] [SUBCOMMAND]`](../daemons.md).
+- [Global flags and argument syntax](../index.md#global-flags).
