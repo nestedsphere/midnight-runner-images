@@ -1,0 +1,10 @@
+{
+  "livery": {
+    "name": "Midnight Runner",
+    "accent": "#6366f1"
+  },
+  "tracker": {
+    "kind": "github",
+    "space": "owner/repository"
+  }
+}

@@ -11,3 +11,7 @@
 mise.local.toml
 mise.*.local.toml
 .mise/config.local.toml
+
+.agents
+.claude
+node_modules
