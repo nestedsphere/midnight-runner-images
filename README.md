@@ -6,11 +6,20 @@ This repository contains the container images for Midnight Runner.
 
 | Directory | Image | Contents |
 | --- | --- | --- |
-| `sandbox/` | `ghcr.io/nestedsphere/midnight-runner-sandbox` | mise and Chromium |
+| `sandbox/` | `ghcr.io/nestedsphere/midnight-runner-sandbox` | mise, Chromium and developer tools |
 | [skills/](skills/README.md) | `ghcr.io/nestedsphere/midnight-runner-skills` | Agent skills, references and licenses |
 
 The sandbox image contains the latest Chromium package available from Debian at build time.
 Use `/usr/bin/chromium` to start Chromium.
+
+At build time, mise installs these developer tools:
+
+- Node.js (latest LTS release)
+- Go (latest stable release)
+- Python (latest stable release)
+- Ruby (latest stable release)
+- ripgrep, jq and yq (latest releases)
+- Helm (latest 4.x release)
 
 ## Publication
 
