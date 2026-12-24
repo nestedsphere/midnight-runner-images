@@ -2,7 +2,7 @@ FROM ghcr.io/jdx/mise:debian
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        chromium chromium-sandbox fonts-liberation gcc libc6-dev \
+        chromium chromium-sandbox fonts-liberation gcc libc6-dev postgresql \
     && rm -rf /var/lib/apt/lists/*
 
 RUN mise use --global \
