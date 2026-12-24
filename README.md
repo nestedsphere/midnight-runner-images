@@ -11,6 +11,7 @@ This repository contains the container images for Midnight Runner.
 
 The sandbox image contains the latest Chromium package available from Debian at build time.
 Use `/usr/bin/chromium` to start Chromium.
+The sandbox image includes GCC and the C standard library headers from Debian.
 
 At build time, mise installs these developer tools:
 
