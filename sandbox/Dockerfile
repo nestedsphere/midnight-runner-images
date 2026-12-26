@@ -26,8 +26,17 @@ RUN mise use --global \
     ripgrep@latest \
     jq@latest \
     yq@latest \
-    helm@4
+    helm@4 \
+    github-cli@latest \
+    gh-stack@prefix:0.3
+
+RUN mkdir -p "$HOME/.local/lib/gh-stack" \
+    && ln -s "$(mise which gh-stack)" "$HOME/.local/lib/gh-stack/gh-stack" \
+    && cd "$HOME/.local/lib/gh-stack" \
+    && gh extension install .
 
 RUN mise skills sync --global
 
 ENV MISE_SKILLS_AUTO_SYNC=false
+
+RUN gh --version && gh stack --version
