@@ -21,6 +21,7 @@ At build time, mise installs these developer tools:
 - Ruby (latest stable release)
 - ripgrep, jq and yq (latest releases)
 - Helm (latest 4.x release)
+- GitHub CLI (`gh`) and the GitHub Stacked PRs extension (`gh stack`)
 
 ### PostgreSQL
 

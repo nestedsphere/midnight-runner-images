@@ -8,6 +8,8 @@ mkdir /data/workspace /data/guest-logs
 cd /data/workspace
 
 git init -q
+gh --version
+gh stack --version
 node --version
 npm --version
 go version
