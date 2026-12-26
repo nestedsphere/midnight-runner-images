@@ -1,0 +1,40 @@
+name: Test images
+
+on:
+  pull_request:
+    paths:
+      - sandbox/**
+      - skills/**
+      - tests/**
+      - .github/workflows/test-images.yml
+
+permissions:
+  contents: read
+
+jobs:
+  sandbox:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Build the sandbox image
+        run: docker build -t midnight-runner-sandbox:test sandbox
+      - name: Check the sandbox with the Actor capability set
+        run: |
+          docker run --rm -i --cap-drop=ALL \
+            --cap-add=AUDIT_WRITE --cap-add=KILL --cap-add=NET_BIND_SERVICE \
+            --tmpfs /data:rw,mode=0777 midnight-runner-sandbox:test bash -s \
+            < tests/sandbox.sh
+
+  skills:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Check the packaged skills
+        run: |
+          image_root="$RUNNER_TEMP/skills-image"
+          docker build --output "type=local,dest=$image_root" skills
+          diff -r skills/skills "$image_root"
