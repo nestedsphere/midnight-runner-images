@@ -17,7 +17,7 @@ rg --version
 jq --version
 yq --version
 helm version --short
-mise skills ls --global
+test -r "$HOME/.agents/skills/mise/SKILL.md"
 mise install jq@1.7.1
 mise exec jq@1.7.1 -- jq --version
 python -m venv "$HOME/test-venv"

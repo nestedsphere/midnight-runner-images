@@ -24,7 +24,7 @@ jobs:
         run: |
           docker run --rm -i --cap-drop=ALL \
             --cap-add=AUDIT_WRITE --cap-add=KILL --cap-add=NET_BIND_SERVICE \
-            --tmpfs /data:rw,mode=0777 midnight-runner-sandbox:test bash -s \
+            --tmpfs /data:rw,exec,mode=0777 midnight-runner-sandbox:test bash -s \
             < tests/sandbox.sh
 
   skills:
