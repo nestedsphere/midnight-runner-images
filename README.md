@@ -6,13 +6,12 @@ This repository contains the container images for Midnight Runner.
 
 | Directory | Image | Contents |
 | --- | --- | --- |
-| `sandbox/` | `ghcr.io/nestedsphere/midnight-runner-sandbox` | mise, Chromium and developer tools |
+| `sandbox/` | `ghcr.io/nestedsphere/midnight-runner-sandbox` | mise, PostgreSQL, and developer tools |
 | [skills/](skills/README.md) | `ghcr.io/nestedsphere/midnight-runner-skills` | Agent skills, references and licenses |
 
-The sandbox image contains the latest Chromium package available from Debian at build time.
-Use `/usr/bin/chromium` to start Chromium.
+The Sandbox runs as the non-root `sandbox` user. This user can install tools with mise.
+Install Debian packages when you build the image.
 The sandbox image includes GCC and the C standard library headers from Debian.
-It also includes the PostgreSQL server and the `psql` client from Debian.
 
 At build time, mise installs these developer tools:
 
@@ -22,6 +21,32 @@ At build time, mise installs these developer tools:
 - Ruby (latest stable release)
 - ripgrep, jq and yq (latest releases)
 - Helm (latest 4.x release)
+
+### PostgreSQL
+
+Use `pg_virtualenv` to start a temporary PostgreSQL server for a command.
+It sets the PostgreSQL connection variables and removes the database when the command exits.
+
+```sh
+pg_virtualenv psql -c 'SELECT 1'
+```
+
+To run the Midnight Runner test suite from its checkout, pass the connection URL to the test command.
+
+```sh
+pg_virtualenv bash -c '
+  export RUNNER_TEST_POSTGRES_URL="postgresql://$PGUSER:$PGPASSWORD@$PGHOST:$PGPORT/$PGDATABASE?sslmode=disable"
+  scripts/ci-go.sh
+'
+```
+
+### Chromium with Playwright
+
+The image includes the system libraries for Chromium. Use the Playwright version in your project to download its browser.
+
+1. Install the project's npm dependencies.
+2. Run `npx playwright install chromium` from the project directory.
+3. Run the browser tests as the Sandbox user.
 
 ## Publication
 
