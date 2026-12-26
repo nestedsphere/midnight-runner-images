@@ -5,35 +5,40 @@ on:
     paths:
       - sandbox/**
       - skills/**
-      - tests/**
+      - tests/sandbox.sh
       - .github/workflows/test-images.yml
 
 permissions:
   contents: read
 
 jobs:
-  sandbox:
+  images:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
         with:
+          fetch-depth: 2
           persist-credentials: false
+      - name: Find changed images
+        id: changes
+        run: |
+          # The first parent of the PR merge commit is the base revision.
+          sandbox_changes=$(git diff --name-only HEAD^1 HEAD -- sandbox/ tests/sandbox.sh)
+          skills_changes=$(git diff --name-only HEAD^1 HEAD -- skills/)
+          [[ -z "$sandbox_changes" ]] || echo 'sandbox=true' >> "$GITHUB_OUTPUT"
+          [[ -z "$skills_changes" ]] || echo 'skills=true' >> "$GITHUB_OUTPUT"
       - name: Build the sandbox image
+        if: steps.changes.outputs.sandbox == 'true'
         run: docker build -t midnight-runner-sandbox:test sandbox
       - name: Check the sandbox with the Actor capability set
+        if: steps.changes.outputs.sandbox == 'true'
         run: |
           docker run --rm -i --cap-drop=ALL \
             --cap-add=AUDIT_WRITE --cap-add=KILL --cap-add=NET_BIND_SERVICE \
             --tmpfs /data:rw,exec,mode=0777 midnight-runner-sandbox:test bash -s \
             < tests/sandbox.sh
-
-  skills:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          persist-credentials: false
       - name: Check the packaged skills
+        if: steps.changes.outputs.skills == 'true'
         run: |
           image_root="$RUNNER_TEMP/skills-image"
           docker build --output "type=local,dest=$image_root" skills
