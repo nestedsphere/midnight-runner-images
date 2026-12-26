@@ -27,8 +27,8 @@ RUN mise use --global \
     jq@latest \
     yq@latest \
     helm@4 \
-    github-cli@2.108.0 \
-    gh-stack@0.3.0
+    github-cli@latest \
+    gh-stack@prefix:0.3
 
 RUN mkdir -p "$HOME/.local/lib/gh-stack" \
     && ln -s "$(mise which gh-stack)" "$HOME/.local/lib/gh-stack/gh-stack" \
@@ -38,3 +38,5 @@ RUN mkdir -p "$HOME/.local/lib/gh-stack" \
 RUN mise skills sync --global
 
 ENV MISE_SKILLS_AUTO_SYNC=false
+
+RUN gh --version && gh stack --version
